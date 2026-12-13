@@ -1,5 +1,5 @@
 fastapi
 uvicorn[standard]
 python-multipart
-demucs>=4.0.1,<5
+demucs[quantized]>=4.1.0,<5
 numpy>=1.26,<3

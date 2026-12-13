@@ -10,6 +10,7 @@ _PROGRESS_PATTERN = re.compile(r"(\d+(?:\.\d+)?)%")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 RESULTS_DIR = BASE_DIR / "results"
+MODEL_NAME = "mdx_q"
 
 
 def separar_audio(ruta_audio, archivo_id, on_progress: Callable[[float], None] | None = None):
@@ -32,7 +33,9 @@ def separar_audio(ruta_audio, archivo_id, on_progress: Callable[[float], None] |
         "--device",
         "cpu",
         "-n",
-        "htdemucs",
+        MODEL_NAME,
+        "--segment",
+        "4",
         "--out",
         str(carpeta_resultados),
         str(ruta_audio),
@@ -74,7 +77,7 @@ def separar_audio(ruta_audio, archivo_id, on_progress: Callable[[float], None] |
 
     carpeta_audio = (
         carpeta_resultados
-        / "htdemucs"
+        / MODEL_NAME
         / ruta_audio.stem
     )
 

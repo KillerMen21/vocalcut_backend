@@ -5,7 +5,7 @@ from pathlib import Path
 from uuid import UUID
 
 from services.file_service import guardar_audio
-from services.separation_service import separar_audio
+from services.separation_service import MODEL_NAME, separar_audio
 
 
 router = APIRouter(prefix="/audio", tags=["Audio"])
@@ -187,7 +187,7 @@ def descargar_audio(archivo_id: str, tipo: str):
         BASE_DIR
         / "results"
         / archivo_id
-        / "htdemucs"
+        / MODEL_NAME
         / nombre_audio.stem
     )
 
