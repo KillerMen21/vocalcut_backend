@@ -1,6 +1,7 @@
 
 import re
 import subprocess
+import sys
 from collections.abc import Callable
 from pathlib import Path
 from uuid import UUID
@@ -9,7 +10,6 @@ _PROGRESS_PATTERN = re.compile(r"(\d+(?:\.\d+)?)%")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 RESULTS_DIR = BASE_DIR / "results"
-PYTHON = BASE_DIR / ".venv312" / "Scripts" / "python.exe"
 
 
 def separar_audio(ruta_audio, archivo_id, on_progress: Callable[[float], None] | None = None):
@@ -25,7 +25,7 @@ def separar_audio(ruta_audio, archivo_id, on_progress: Callable[[float], None] |
     carpeta_resultados.mkdir(parents=True, exist_ok=True)
 
     comando = [
-        str(PYTHON),
+        sys.executable,
         "-m",
         "demucs",
         "--two-stems=vocals",
