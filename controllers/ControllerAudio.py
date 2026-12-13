@@ -20,15 +20,22 @@ def procesar_audio(archivo_id, ruta_audio):
 
     procesamientos[archivo_id] = {
         "estado": "procesando",
-        "mensaje": "Separando voces e instrumental.",
+        "mensaje": "Cargando el modelo y preparando el audio.",
         "progreso": 0.0,
     }
 
     def actualizar_progreso(progreso):
         resultado = procesamientos.get(archivo_id)
         if resultado is not None and resultado["estado"] == "procesando":
-            resultado["progreso"] = progreso
-            resultado["mensaje"] = f"Separando audio... {progreso:.0f}%"
+            resultado["progreso"] = min(max(float(progreso), 0.0), 99.0)
+            if progreso < 90:
+                resultado["mensaje"] = f"Separando audio... {progreso:.0f}%"
+            elif progreso < 95:
+                resultado["mensaje"] = "Preparando los archivos MP3."
+            elif progreso < 99:
+                resultado["mensaje"] = "Codificando la pista instrumental en MP3."
+            else:
+                resultado["mensaje"] = "Validando las pistas generadas."
 
     try:
         separar_audio(ruta_audio, archivo_id, on_progress=actualizar_progreso)
@@ -191,9 +198,7 @@ def descargar_audio(archivo_id: str, tipo: str):
         / nombre_audio.stem
     )
 
-    nombre_resultado = (
-        "vocals.wav" if tipo == "voces" else "no_vocals.wav"
-    )
+    nombre_resultado = "vocals.mp3" if tipo == "voces" else "no_vocals.mp3"
 
     ruta_resultado = carpeta_audio / nombre_resultado
 
@@ -205,6 +210,6 @@ def descargar_audio(archivo_id: str, tipo: str):
 
     return FileResponse(
         path=ruta_resultado,
-        media_type="audio/wav",
-        filename=f"{tipo}.wav"
+        media_type="audio/mpeg",
+        filename=f"{tipo}.mp3"
     )
