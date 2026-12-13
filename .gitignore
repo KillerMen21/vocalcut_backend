@@ -1,0 +1,20 @@
+
+# Entornos virtuales
+.venv/
+.venv312/
+venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+
+# Archivos de audio
+uploads/*
+results/*
+
+# Variables de entorno
+.env
+
+# Configuración de editores
+.vscode/
+.idea/
